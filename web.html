@@ -1,0 +1,310 @@
+!DOCTYPE html>
+<html>
+<head>
+<title>Mechanical Careers</title>
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+}
+header {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+.marquee {
+    background-color: yellow;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.marquee p {
+    display: inline-block;
+    padding: 5px;
+    animation: move 8s linear infinite;
+}
+@keyframes move {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+.menu {
+    background-color: #005599;
+    padding: 10px;
+    text-align: center;
+}
+.menu a {
+    color: white;
+    margin: 10px;
+    cursor: pointer;
+}
+.section {
+    display: none;
+    padding: 20px;
+    animation: fade 0.5s;
+}
+#home {
+    display: block;
+}
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.slide img {
+    width: 200%;
+    height: 400px;
+    object-fit: cover;
+}
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+.box {
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.box:hover {
+    background-color: lightblue;
+    transform: scale(1.05);
+}
+.details {
+    max-height: 0;
+    overflow: hidden;
+    background: #f2f2f2;
+    transition: max-height 0.5s ease;
+    padding: 0 10px;
+}
+.details img {
+    width: 120%;
+    height: 400px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+</style>
+
+<script>
+function showSection(id) {
+    var sections = document.getElementsByClassName("section");
+
+    for (var i = 0; i < sections.length; i++) {
+        sections[i].style.display = "none";
+    }
+
+    document.getElementById(id).style.display = "block";
+}
+
+function toggleDetails(id) {
+    var x = document.getElementById(id);
+
+    if (x.style.maxHeight) {
+        x.style.maxHeight = null;
+    } else {
+        x.style.maxHeight = x.scrollHeight + "px";
+    }
+}
+var index = 0;
+
+function startSlide() {
+    var slides = document.getElementsByClassName("slide");
+
+    for (var i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    index++;
+    if (index > slides.length) index = 1;
+
+    slides[index - 1].style.display = "block";
+
+    setTimeout(startSlide, 2000);
+}
+
+window.onload = startSlide;
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Mechanical Engineering Careers</h1>
+</header>
+
+<div class="marquee">
+    <p>🚀 Explore Career Opportunities in Mechanical Engineering 🚀</p>
+</div>
+
+<div class="menu">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('career')">Careers</a>
+    <a onclick="showSection('about')">About Us</a>
+</div>
+
+<!-- HOME (WITH SLIDESHOW) -->
+<div id="home" class="section">
+
+    <div class="slideshow">
+        <div class="slide"><img src="C:\Users\sai\Downloads\images3.jfif"></div>
+        <div class="slide"><img src="C:\Users\sai\Downloads\images2.jfif"></div>
+        <div class="slide"><img src="C:\Users\sai\Downloads\images1.jfif"></div>
+    </div>
+
+    <h2>Home</h2>
+    <p>Welcome to Mechanical Engineering Career Guide 🚀</p>
+    <p>This website helps you explore different career opportunities.</p>
+    <p>Click on Careers to see detailed options.</p>
+
+<div class="footer">
+    CIA activity under subject IT for Engineers Lab, Dept. of Mechanical Engg. SCOE, Guided by - Prof. S. Gujrati
+</div>
+
+</div>
+</div>
+
+<!-- CAREERS -->
+<div id="career" class="section">
+    <h2>Career Opportunities</h2>
+
+    <div class="box" onclick="toggleDetails('c1')">
+        <h3>Design Engineer</h3>
+        <p>Design machines.</p>
+        <div id="c1" class="details">
+            <img src="C:\Users\sai\Downloads\download1.jfif">
+            <p><b>What:</b> Design using CAD</p>
+            <p><b>Value:</b> Helps build products</p>
+            <p><b>How:</b> Learn CAD</p>
+            <p><b>Benefits:</b> High demand</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c2')">
+        <h3>Automobile Engineer</h3>
+        <p>Work with vehicles.</p>
+        <div id="c2" class="details">
+            <img src="C:\Users\sai\Downloads\imagesa.jfif">
+            <p><b>What:</b> Design vehicles</p>
+            <p><b>Value:</b> Improves transport</p>
+            <p><b>How:</b> Study automobile</p>
+            <p><b>Benefits:</b> Good salary</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c3')">
+        <h3>Robotics Engineer</h3>
+        <p>Develop robots.</p>
+        <div id="c3" class="details">
+            <img src="C:\Users\sai\Downloads\imagesr.jfif">
+            <p><b>What:</b> Build robots</p>
+            <p><b>Value:</b> Future tech</p>
+            <p><b>How:</b> Learn robotics</p>
+            <p><b>Benefits:</b> High pay</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c4')">
+        <h3>Manufacturing Engineer</h3>
+        <p>Work in industries.</p>
+        <div id="c4" class="details">
+            <img src="C:\Users\sai\Downloads\downloadm.jfif">
+            <p><b>What:</b> Manage production</p>
+            <p><b>Value:</b> Industry growth</p>
+            <p><b>How:</b> Study manufacturing</p>
+            <p><b>Benefits:</b> Stable job</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c5')">
+        <h3>Energy Engineer</h3>
+        <p>Work with renewable energy.</p>
+        <div id="c5" class="details">
+            <img src="C:\Users\sai\Downloads\downloade.jfif">
+            <p><b>What:</b> Solar/wind systems</p>
+            <p><b>Value:</b> Save environment</p>
+            <p><b>How:</b> Learn energy systems</p>
+            <p><b>Benefits:</b> Future scope</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c6')">
+        <h3>Aerospace Engineer</h3>
+        <p>Work with aircraft.</p>
+        <div id="c6" class="details">
+            <img src="C:\Users\sai\Downloads\imagesaa.jfif">
+            <p><b>What:</b> Design aircraft</p>
+            <p><b>Value:</b> Aviation growth</p>
+            <p><b>How:</b> Study aerospace</p>
+            <p><b>Benefits:</b> Prestigious</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c7')">
+        <h3>Maintenance Engineer</h3>
+        <p>Maintain machines.</p>
+        <div id="c7" class="details">
+            <img src="C:\Users\sai\Downloads\imagesmm.jfif">
+            <p><b>What:</b> Repair systems</p>
+            <p><b>Value:</b> Keeps machines running</p>
+            <p><b>How:</b> Learn maintenance</p>
+            <p><b>Benefits:</b> Job security</p>
+        </div>
+    </div>
+
+    <div class="box" onclick="toggleDetails('c8')">
+        <h3>Thermal Engineer</h3>
+        <p>Work on heat systems.</p>
+        <div id="c8" class="details">
+            <img src="C:\Users\sai\Downloads\imagest.jfif">
+            <p><b>What:</b> Heat transfer</p>
+            <p><b>Value:</b> Engine systems</p>
+            <p><b>How:</b> Thermodynamics</p>
+            <p><b>Benefits:</b> Core field</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+    <h2>About Us</h2>
+    <div id="about" class="section">
+
+    <h2>About Us</h2>
+
+    <p>This website is made by students to guide others about Mechanical Engineering careers.</p>
+
+    <h3>Team Members</h3>
+
+    <ul>
+        <li>Omkar Bhosale</li>
+        <li>Sarthak Chandar</li>
+        <li>saish Chandar </li>
+        <li>Omkar Pande</li>
+        <li>Soham Ptil</li>
+    </ul>
+
+    <h3>Project Guide</h3>
+
+    <p>Prof.s.gujrati</p>
+
+</div>
+</div>
+
+</body>
+</html>
